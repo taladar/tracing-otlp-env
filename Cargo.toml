@@ -17,12 +17,38 @@ categories = ["development-tools::debugging", "development-tools::profiling"]
 exclude = [".env", "tarpaulin-report.html", "tarpaulin-report.json"]
 # See more keys and their definitions at https://doc.rust-lang.org/cargo/reference/manifest.html
 
+[features]
+default = []
+# inject/extract the trace context into/from http::HeaderMap (e.g. for reqwest)
+http = ["dep:http", "dep:opentelemetry-http"]
+# tower layer for axum servers that continues an incoming traceparent
+axum = ["http", "dep:axum", "dep:tower"]
+# record the client.address from axum-trusted-client-ip in the axum server span
+client-ip = ["axum", "dep:axum-trusted-client-ip"]
+# trace context for tokio::process::Command
+tokio = ["dep:tokio"]
+
 [dependencies]
-thiserror = { version = "2.0.23" }
+axum = { version = "0.8.9", default-features = false, features = ["matched-path", "tokio"], optional = true }
+axum-trusted-client-ip = { version = "0.1.0", path = "../axum-trusted-client-ip", optional = true }
+http = { version = "1.6.0", optional = true }
+opentelemetry = { version = "0.33.1", default-features = false, features = ["trace"] }
+opentelemetry-http = { version = "0.33.1", default-features = false, optional = true }
+opentelemetry-otlp = { version = "0.33.1", default-features = false, features = ["trace", "http-proto", "reqwest-blocking-client"] }
+opentelemetry_sdk = { version = "0.33.1", default-features = false, features = ["trace"] }
+thiserror = "2.0.23"
+tokio = { version = "1.55.0", default-features = false, features = ["process"], optional = true }
+tower = { version = "0.5.3", default-features = false, optional = true }
 tracing = { version = "0.1.45" }
+tracing-opentelemetry = { version = "0.34.0", default-features = false }
+tracing-subscriber = { version = "0.3.24", default-features = false, features = ["registry", "env-filter", "std"] }
 
 [dev-dependencies]
+axum = { version = "0.8.9", default-features = false, features = ["matched-path", "tokio"] }
+opentelemetry_sdk = { version = "0.33.1", default-features = false, features = ["trace", "testing"] }
 pretty_assertions = { version = "1.4.1" }
+tokio = { version = "1.55.0", features = ["macros", "rt-multi-thread", "process"] }
+tower = { version = "0.5.3", default-features = false, features = ["util"] }
 
 [profile.release]
 # do not strip debug info from release builds, useful for debugging those, cargo-flamegraph profiling or similar use cases
