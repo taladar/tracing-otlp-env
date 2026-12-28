@@ -32,14 +32,14 @@ tokio = ["dep:tokio"]
 
 [dependencies]
 axum = { version = "0.8.9", default-features = false, features = ["matched-path", "tokio"], optional = true }
-axum-trusted-client-ip = { version = "0.1.0", optional = true }
+axum-trusted-client-ip = { version = "0.1.1", optional = true }
 http = { version = "1.6.0", optional = true }
 opentelemetry = { version = "0.33.1", default-features = false, features = ["trace"] }
 opentelemetry-http = { version = "0.33.1", default-features = false, optional = true }
 opentelemetry-otlp = { version = "0.33.1", default-features = false, features = ["trace", "http-proto", "reqwest-blocking-client"] }
 opentelemetry_sdk = { version = "0.33.1", default-features = false, features = ["trace"] }
-thiserror = "2.0.23"
-tokio = { version = "1.55.0", default-features = false, features = ["process"], optional = true }
+thiserror = "2.0.27"
+tokio = { version = "1.55.1", default-features = false, features = ["process"], optional = true }
 tower = { version = "0.5.3", default-features = false, optional = true }
 tracing = { version = "0.1.45" }
 tracing-opentelemetry = { version = "0.34.0", default-features = false }
@@ -49,7 +49,7 @@ tracing-subscriber = { version = "0.3.24", default-features = false, features = 
 axum = { version = "0.8.9", default-features = false, features = ["matched-path", "tokio"] }
 opentelemetry_sdk = { version = "0.33.1", default-features = false, features = ["trace", "testing"] }
 pretty_assertions = { version = "1.4.1" }
-tokio = { version = "1.55.0", features = ["macros", "rt-multi-thread", "process"] }
+tokio = { version = "1.55.1", features = ["macros", "rt-multi-thread", "process"] }
 tower = { version = "0.5.3", default-features = false, features = ["util"] }
 
 [profile.release]
