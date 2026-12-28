@@ -82,6 +82,8 @@ dependencies = [
 [[package]]
 name = "axum-trusted-client-ip"
 version = "0.1.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "6b34e34133703962ad504ca3b73e8891b892a71a6412ef4e19657a328aad099a"
 dependencies = [
  "axum",
  "http",
