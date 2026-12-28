@@ -13,6 +13,8 @@ pub mod axum;
 pub mod command;
 #[cfg(feature = "http")]
 pub mod http;
+#[cfg(feature = "sqlx")]
+pub mod sqlx;
 
 /// how long dropping the [`OtelGuard`] waits for the remaining spans to be
 /// exported

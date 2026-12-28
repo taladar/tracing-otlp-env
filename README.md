@@ -33,6 +33,11 @@ propagation for CLI tools, subprocesses and HTTP.
 - Feature `client-ip`: the server span records the client address from
   [axum-trusted-client-ip](https://crates.io/crates/axum-trusted-client-ip)
   instead of only the reverse proxy.
+- Feature `sqlx`: a layer that turns the statement events sqlx logs (target
+  `sqlx::query`) into client spans with the SQL (placeholders, no bound
+  values), row count and the real start and end, as children of the closest
+  exported span. sqlx creates no spans of its own. Queries outside of any
+  exported span create no span.
 
 ```rust
 use tracing_subscriber::layer::SubscriberExt as _;

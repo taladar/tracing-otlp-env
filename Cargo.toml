@@ -25,6 +25,8 @@ http = ["dep:http", "dep:opentelemetry-http"]
 axum = ["http", "dep:axum", "dep:tower"]
 # record the client.address from axum-trusted-client-ip in the axum server span
 client-ip = ["axum", "dep:axum-trusted-client-ip"]
+# client spans for the statement events of sqlx (no dependency on sqlx itself)
+sqlx = []
 # trace context for tokio::process::Command
 tokio = ["dep:tokio"]
 
