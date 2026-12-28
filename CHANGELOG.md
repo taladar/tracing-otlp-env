@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.2.1 - 2026-12-28 18:08:47Z
+
+### ⚙️ Miscellaneous Tasks
+
+- *(dependencies)* Update axum-trusted-client-ip, thiserror and tokio
+
 ## 0.2.0 - 2026-12-28 13:04:34Z
 
 ### 🚀 Features
