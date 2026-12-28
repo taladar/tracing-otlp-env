@@ -1,5 +1,15 @@
 # Changelog
 
+## 0.2.0 - 2026-12-28 13:04:34Z
+
+### 🚀 Features
+
+- *(sqlx)* Client spans for the statement events of sqlx
+
+### 🐛 Bug Fixes
+
+- *(dependencies)* Take axum-trusted-client-ip from crates.io, not a path
+
 ## 0.1.0 - 2026-12-23 10:21:26Z
 
 ### 🚀 Features
