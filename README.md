@@ -38,6 +38,13 @@ propagation for CLI tools, subprocesses and HTTP.
   values), row count and the real start and end, as children of the closest
   exported span. sqlx creates no spans of its own. Queries outside of any
   exported span create no span.
+- `log::TraceIdWriter` and `log::TraceIdFields` put the trace ID into the
+  program's own log output, so a log viewer can link log lines and traces. The
+  first appends `trace_id=<id>` to the events of a `tracing_subscriber::fmt`
+  text layer, the second adds the field `trace_id` to layers that store span
+  fields, such as `tracing_journald` (as `F_TRACE_ID`). Neither depends on the
+  log showing spans, and without an active export neither changes anything. See
+  `examples/log.rs`.
 
 ```rust
 use tracing_subscriber::layer::SubscriberExt as _;

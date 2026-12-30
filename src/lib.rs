@@ -13,6 +13,7 @@ pub mod axum;
 pub mod command;
 #[cfg(feature = "http")]
 pub mod http;
+pub mod log;
 #[cfg(feature = "sqlx")]
 pub mod sqlx;
 
@@ -285,7 +286,10 @@ pub(crate) mod test_support {
     /// a subscriber with an OpenTelemetry layer exporting synchronously into
     /// memory, and the exporter to read the spans back
     pub(crate) fn subscriber() -> (
-        impl tracing::Subscriber + Send + Sync,
+        impl tracing::Subscriber
+        + for<'span> tracing_subscriber::registry::LookupSpan<'span>
+        + Send
+        + Sync,
         opentelemetry_sdk::trace::InMemorySpanExporter,
         opentelemetry_sdk::trace::SdkTracerProvider,
     ) {

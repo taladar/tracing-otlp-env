@@ -43,7 +43,7 @@ tokio = { version = "1.55.1", default-features = false, features = ["process"], 
 tower = { version = "0.5.3", default-features = false, optional = true }
 tracing = { version = "0.1.45" }
 tracing-opentelemetry = { version = "0.34.0", default-features = false }
-tracing-subscriber = { version = "0.3.24", default-features = false, features = ["registry", "env-filter", "std"] }
+tracing-subscriber = { version = "0.3.24", default-features = false, features = ["registry", "env-filter", "fmt", "std"] }
 
 [dev-dependencies]
 axum = { version = "0.8.9", default-features = false, features = ["matched-path", "tokio"] }
@@ -51,6 +51,8 @@ opentelemetry_sdk = { version = "0.33.1", default-features = false, features = [
 pretty_assertions = { version = "1.4.1" }
 tokio = { version = "1.55.1", features = ["macros", "rt-multi-thread", "process"] }
 tower = { version = "0.5.3", default-features = false, features = ["util"] }
+tracing-journald = { version = "0.3.2" }
+tracing-subscriber = { version = "0.3.24", default-features = false, features = ["ansi"] }
 
 [profile.release]
 # do not strip debug info from release builds, useful for debugging those, cargo-flamegraph profiling or similar use cases
