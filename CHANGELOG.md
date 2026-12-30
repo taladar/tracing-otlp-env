@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.3.0 - 2026-12-30 08:27:28Z
+
+### 🚀 Features
+
+- *(log)* Trace ID in text logs and in the span fields of tracing-journald
+
 ## 0.2.1 - 2026-12-28 18:08:47Z
 
 ### ⚙️ Miscellaneous Tasks
