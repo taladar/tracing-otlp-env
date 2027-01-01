@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.3.1 - 2027-01-01 11:58:00Z
+
+### ⚙️ Miscellaneous Tasks
+
+- *(dependencies)* Update thiserror
+
 ## 0.3.0 - 2026-12-30 08:27:28Z
 
 ### 🚀 Features
